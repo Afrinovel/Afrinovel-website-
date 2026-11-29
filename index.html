@@ -1,1 +1,272 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRINOVEL | A World of Stories</title>
+<style>
+:root {
+  --green: #145c42;
+  --dark: #123c30;
+  --cream: #faf8f1;
+  --gold: #d4a94d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, serif;
+  background: var(--cream);
+  color: #252b27;
+}
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo {
+  color: var(--green);
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+.hero {
+  background: linear-gradient(120deg,#123c30,#267451);
+  color: white;
+  padding: 75px 8%;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(34px,6vw,58px);
+  margin-bottom: 18px;
+}
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+.hero button, .join button {
+  background: var(--gold);
+  color: #172b20;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 5px;
+  margin-top: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.search {
+  max-width: 600px;
+  margin: 30px auto 0;
+  display: flex;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: none;
+  outline: none;
+}
+.search button {
+  margin: 0;
+  border-radius: 0;
+}
+section { padding: 55px 7%; }
+.section-title {
+  font-size: 29px;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+.subtitle { color: #777; margin-bottom: 28px; }
+.filters { margin-bottom: 25px; display: flex; gap: 10px; flex-wrap: wrap; }
+.filters button {
+  border: 1px solid var(--green);
+  color: var(--green);
+  background: transparent;
+  padding: 9px 17px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.filters button.active {
+  background: var(--green);
+  color: white;
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 22px;
+}
+.story {
+  background: white;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 3px 14px #0000000c;
+  padding-bottom: 18px;
+}
+.cover {
+  height: 155px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  background: linear-gradient(135deg,#dce9dd,#b8d0bf);
+}
+.story:nth-child(2) .cover { background: linear-gradient(135deg,#f2dfc4,#c99d79); }
+.story:nth-child(3) .cover { background: linear-gradient(135deg,#e5d8ed,#b9a0c9); }
+.story:nth-child(4) .cover { background: linear-gradient(135deg,#d8e5ef,#92b3c9); }
+.story-info { padding: 17px; }
+.story h3 { color: var(--dark); margin-bottom: 8px; }
+.story p { font-size: 13px; color: #777; line-height: 1.6; }
+.tag {
+  display: inline-block;
+  font: bold 11px Arial;
+  padding: 6px 9px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  background: #e1efe6;
+  color: var(--green);
+}
+.premium { background: #f7e9c7; color: #875b12; }
+.read {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--green);
+  font: bold 13px Arial;
+  cursor: pointer;
+}
+.join {
+  text-align: center;
+  background: #e9f0e8;
+  padding: 65px 8%;
+}
+.join h2 { color: var(--dark); font-size: 30px; margin-bottom: 15px; }
+.join p { color: #59665e; line-height: 1.7; }
+footer {
+  background: #102f25;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  line-height: 2;
+}
+footer small { color: #c4d5cb; }
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; }
+  .hero { padding: 55px 6%; }
+  section { padding: 40px 6%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AFRINOVEL.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#stories">Discover</a>
+    <a href="#writers">For Writers</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Every Story Deserves a World.</h1>
+  <p>Discover extraordinary stories, share your imagination and connect with readers across the globe. Your next favourite story begins here.</p>
+  <button onclick="document.getElementById('stories').scrollIntoView({behavior:'smooth'})">Explore Stories</button>
+  <div class="search">
+    <input id="searchInput" type="search" placeholder="Search stories or authors...">
+    <button onclick="searchStories()">Search</button>
+  </div>
+</div>
+
+<section id="stories">
+  <h2 class="section-title">Discover Stories</h2>
+  <p class="subtitle">Find your next unforgettable read.</p>
+  <div class="filters">
+    <button class="active" onclick="filterStories('all',this)">All Stories</button>
+    <button onclick="filterStories('free',this)">Free</button>
+    <button onclick="filterStories('premium',this)">Premium</button>
+  </div>
+  <div class="stories" id="storyList">
+    <div class="story" data-type="free">
+      <div class="cover">📖</div>
+      <div class="story-info">
+        <span class="tag">FREE</span>
+        <h3>Beyond the Horizon</h3>
+        <p>A journey of courage, dreams and unexpected discoveries.</p>
+        <span class="read" onclick="readStory('Beyond the Horizon')">Read story →</span>
+      </div>
+    </div>
+    <div class="story" data-type="premium">
+      <div class="cover">✨</div>
+      <div class="story-info">
+        <span class="tag premium">PREMIUM</span>
+        <h3>Whispers of Tomorrow</h3>
+        <p>A captivating tale about ambition and the choices we make.</p>
+        <span class="read" onclick="readStory('Whispers of Tomorrow')">Discover story →</span>
+      </div>
+    </div>
+    <div class="story" data-type="free">
+      <div class="cover">🌍</div>
+      <div class="story-info">
+        <span class="tag">FREE</span>
+        <h3>Echoes of Home</h3>
+        <p>A beautiful exploration of identity, culture and belonging.</p>
+        <span class="read" onclick="readStory('Echoes of Home')">Read story →</span>
+      </div>
+    </div>
+    <div class="story" data-type="premium">
+      <div class="cover">🪶</div>
+      <div class="story-info">
+        <span class="tag premium">PREMIUM</span>
+        <h3>The Unwritten Chapter</h3>
+        <p>Some of life's greatest adventures are yet to be written.</p>
+        <span class="read" onclick="readStory('The Unwritten Chapter')">Discover story →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="join" id="writers">
+  <h2>Your Imagination Belongs Here.</h2>
+  <p>Are you a writer with a story to tell? Join a global community where creativity has no borders.</p>
+  <button onclick="alert('Writer registration is coming soon!')">Become a Writer</button>
+</div>
+
+<footer>
+  <div class="logo" style="color:#d4a94d">AFRINOVEL.</div>
+  <p>African Ideas. Global Stories.</p>
+  <small>© 2026 AFRINOVEL. All rights reserved.</small>
+</footer>
+
+<script>
+function filterStories(type, button) {
+  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.story').forEach(story => {
+    story.style.display = type === 'all' || story.dataset.type === type ? 'block' : 'none';
+  });
+}
+function searchStories() {
+  const term = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.story').forEach(story => {
+    story.style.display = story.innerText.toLowerCase().includes(term) ? 'block' : 'none';
+  });
+}
+function readStory(title) {
+  alert(title + ' — Full story reading will be available soon!');
+}
+</script>
+</body>
+</html>
+
